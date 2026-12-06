@@ -1,0 +1,47 @@
+{
+  "manifest_version": 2,
+  "name": "Koalapage",
+  "version": "1.0.0",
+  "description": "Envoie la page ouverte à Claude (texte, infos produit, capture) via le dépôt GitHub koalapage-data.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "koalapage@thomasdar-lgtm",
+      "strict_min_version": "115.0",
+      "update_url": "https://raw.githubusercontent.com/thomasdar-lgtm/koalapage/main/firefox/updates.json",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "<all_urls>",
+    "https://api.github.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "common.js",
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_title": "Envoyer à Claude (Alt+Maj+K)",
+    "default_icon": "icon.svg",
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "_execute_browser_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      }
+    }
+  }
+}

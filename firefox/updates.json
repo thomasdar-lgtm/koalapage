@@ -1,0 +1,9 @@
+{
+  "addons": {
+    "koalapage@thomasdar-lgtm": {
+      "updates": [
+        { "version": "1.0.0", "update_link": "https://github.com/thomasdar-lgtm/koalapage/releases/download/firefox-v1.0.0/koalapage-firefox.xpi" }
+      ]
+    }
+  }
+}
