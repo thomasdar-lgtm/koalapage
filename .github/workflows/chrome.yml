@@ -1,0 +1,29 @@
+name: Extension Chrome
+
+on:
+  push:
+    branches: [main]
+    paths: ['chrome/**', '.github/workflows/chrome.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérification et archive
+        run: |
+          for f in chrome/*.js; do node --check "$f"; done
+          VERSION=$(node -p "require('./chrome/manifest.json').version")
+          echo "VERSION=$VERSION" >> $GITHUB_ENV
+          cp -r chrome koalapage-chrome && zip -qr koalapage-chrome.zip koalapage-chrome
+      - name: Publier
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chrome-v${{ env.VERSION }}
+          name: Koalapage Chrome ${{ env.VERSION }}
+          files: koalapage-chrome.zip
+          make_latest: false

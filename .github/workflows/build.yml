@@ -3,7 +3,7 @@ name: Build APK
 on:
   push:
     branches: [main]
-    paths-ignore: ['README.md', 'firefox/**', '.github/workflows/firefox.yml', '.github/scripts/amo-fetch.mjs']
+    paths-ignore: ['README.md', 'firefox/**', 'chrome/**', '.github/workflows/chrome.yml', '.github/workflows/firefox.yml', '.github/scripts/amo-fetch.mjs']
   workflow_dispatch:
 
 permissions:

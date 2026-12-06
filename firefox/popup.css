@@ -1,4 +1,5 @@
 @font-face { font-family: Raleway; src: local("Raleway"); }
+[hidden] { display: none !important; }
 * { box-sizing: border-box; }
 body { margin: 0; width: 330px; padding: 14px; background: linear-gradient(#00071a, #0a1630); color: #fff;
   font: 500 13px/1.35 Raleway, "Segoe UI", system-ui, sans-serif; }

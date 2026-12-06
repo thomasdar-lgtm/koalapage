@@ -46,7 +46,7 @@ async function init() {
   $('host').textContent = host(tab.url || '');
   const okPage = /^https?:/.test(tab.url || '');
   $('send').disabled = !okPage;
-  if (!okPage) { $('err').textContent = 'Cette page ne peut pas être envoyée (page interne de Firefox).'; show('err', true); }
+  if (!okPage) { $('err').textContent = 'Cette page ne peut pas être envoyée (page interne du navigateur).'; show('err', true); }
   const s = await getSettings();
   if (!s.token) { await openSettings(true); return; }
   if (okPage) poll();

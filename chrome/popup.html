@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icon48.png" alt="" width="34" height="34">
+    <div class="h"><b>Koalapage</b><span>Envoyer la page à Claude</span></div>
+    <button id="gear" class="icon" title="Réglages">⚙</button>
+  </header>
+
+  <a id="upd" class="upd" hidden target="_blank"></a>
+  <section id="main">
+    <div class="page"><b id="title">…</b><span id="host"></span></div>
+    <button id="send" class="primary">Envoyer à Claude</button>
+    <div id="busy" class="busy" hidden><i class="spin"></i><span id="busyLabel"></span></div>
+    <div id="done" class="done" hidden>
+      <b>✓ Envoyée à Claude</b>
+      <span>Dis-lui : « regarde ma dernière page Koalapage »</span>
+    </div>
+    <div id="err" class="err" hidden></div>
+  </section>
+
+  <section id="settings" hidden>
+    <label>Dépôt GitHub<input id="repo" spellcheck="false"></label>
+    <label>Jeton GitHub<input id="token" type="password" placeholder="github_pat_…" spellcheck="false"></label>
+    <label class="row"><input id="shots" type="checkbox"> Joindre une capture d'écran</label>
+    <div class="btns"><button id="test">Tester</button><button id="save" class="primary">Enregistrer</button></div>
+    <div id="testRes"></div>
+  </section>
+  <footer id="ver"></footer>
+  <script src="shim.js"></script>
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
