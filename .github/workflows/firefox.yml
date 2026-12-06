@@ -3,7 +3,7 @@ name: Extension Firefox
 on:
   push:
     branches: [main]
-    paths: ['firefox/**', '.github/workflows/firefox.yml']
+    paths: ['firefox/**', '.github/workflows/firefox.yml', '.github/scripts/amo-fetch.mjs']
   workflow_dispatch:
 
 permissions:
@@ -12,6 +12,7 @@ permissions:
 jobs:
   sign:
     runs-on: ubuntu-latest
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,8 +36,11 @@ jobs:
           WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: |
           if [ -z "$WEB_EXT_API_KEY" ]; then echo "Secrets AMO_JWT_ISSUER / AMO_JWT_SECRET manquants" | tee sign.log; exit 1; fi
-          npx --yes web-ext@8 sign --source-dir firefox --artifacts-dir out --channel unlisted --ignore-files updates.json 2>&1 | tee sign.log
-          cp out/*.xpi koalapage-firefox.xpi
+          # Envoi à Mozilla sans attendre (si la version est déjà envoyée, l'erreur est sans gravité)
+          npx --yes web-ext@8 sign --source-dir firefox --artifacts-dir out --channel unlisted --ignore-files updates.json --approval-timeout 0 2>&1 | tee sign.log || true
+          GUID=$(node -p "require('./firefox/manifest.json').browser_specific_settings.gecko.id")
+          node .github/scripts/amo-fetch.mjs "$GUID" "$VERSION" koalapage-firefox.xpi 2>&1 | tee -a sign.log
+          test -s koalapage-firefox.xpi
       - name: Publier
         if: env.SKIP != '1'
         uses: softprops/action-gh-release@v2
