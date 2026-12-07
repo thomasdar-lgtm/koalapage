@@ -1,4 +1,5 @@
 name: Extension Firefox
+# Signature Mozilla (non listée) puis publication du .xpi
 
 on:
   push:
