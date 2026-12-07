@@ -1,0 +1,16 @@
+Building web extension from firefox
+Waiting for validation...
+
+WebExtError: Submission failed (2): Conflict
+{
+  "version": [
+    "Version 1.0.1 already exists."
+  ]
+}
+    at file:///home/runner/.npm/_npx/35252c8d98e7cc35/node_modules/web-ext/lib/cmd/sign.js:101:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Program.execute (file:///home/runner/.npm/_npx/35252c8d98e7cc35/node_modules/web-ext/lib/program.js:270:7)
+    at async file:///home/runner/.npm/_npx/35252c8d98e7cc35/node_modules/web-ext/bin/web-ext.js:13:1
+
+statut : public
+signé : koalapage-firefox.xpi
