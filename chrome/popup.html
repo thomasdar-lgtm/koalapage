@@ -7,19 +7,25 @@
 <body>
   <header>
     <img src="icon48.png" alt="" width="34" height="34">
-    <div class="h"><b>Koalapage</b><span>Envoyer la page à Claude</span></div>
+    <div class="h"><b>Koalapage</b><span>Envoyer des pages à Claude</span></div>
     <button id="gear" class="icon" title="Réglages">⚙</button>
   </header>
-
   <a id="upd" class="upd" hidden target="_blank"></a>
+
   <section id="main">
     <div class="page"><b id="title">…</b><span id="host"></span></div>
-    <button id="send" class="primary">Envoyer à Claude</button>
-    <div id="busy" class="busy" hidden><i class="spin"></i><span id="busyLabel"></span></div>
-    <div id="done" class="done" hidden>
-      <b>✓ Envoyée à Claude</b>
-      <span>Dis-lui : « regarde ma dernière page Koalapage »</span>
+    <button id="send" class="primary">Envoyer cette page</button>
+    <div class="more">
+      <button id="tabs">Tous les onglets</button>
+      <button id="listBtn">Liste de liens</button>
     </div>
+    <div id="list" hidden>
+      <textarea id="urls" rows="5" placeholder="Colle tes liens ici, un par ligne (ou en vrac)" spellcheck="false"></textarea>
+      <button id="sendList" class="primary wide">Envoyer la liste</button>
+      <small>Chaque lien s'ouvre quelques secondes dans un onglet, puis se referme.</small>
+    </div>
+    <div id="busy" class="busy" hidden><i class="spin"></i><span id="busyLabel"></span></div>
+    <div id="done" class="done" hidden><b id="doneTitle"></b><span id="doneHint"></span></div>
     <div id="err" class="err" hidden></div>
   </section>
 

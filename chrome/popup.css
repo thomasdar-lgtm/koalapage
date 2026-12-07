@@ -35,3 +35,10 @@ input[type=checkbox] { accent-color: #ffd23f; width: 16px; height: 16px; }
 .ok { color: #4fe3c1; } .ko { color: #ff8a92; }
 footer { margin-top: 12px; text-align: right; }
 .upd { display: block; background: #ffd23f; color: #00071a; font-weight: 800; text-decoration: none; border-radius: 12px; padding: 9px 12px; margin-bottom: 10px; }
+.more { display: flex; gap: 8px; margin-top: 8px; }
+.more button { flex: 1; padding: 9px 8px; font-size: 13px; }
+textarea { width: 100%; margin-top: 8px; background: #101c38; color: #fff; border: 1px solid #253661; border-radius: 10px; padding: 9px 10px; font: 12px system-ui, sans-serif; resize: vertical; }
+textarea:focus { outline: none; border-color: #ffd23f; }
+.wide { width: 100%; margin-top: 8px; }
+small { display: block; color: #8c9ab8; font-size: 11px; margin-top: 6px; }
+.err ul { margin: 6px 0 0; padding-left: 16px; font-weight: 500; }
